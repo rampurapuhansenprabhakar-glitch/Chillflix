@@ -1,0 +1,24 @@
+{
+  "name": "adda-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ADDA - Private hangout rooms for voice, video, watch-together, and party games.",
+  "packageManager": "pnpm@10.30.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --stream -r dev",
+    "dev:api": "pnpm --filter @adda/api dev",
+    "dev:web": "pnpm --filter @adda/web dev",
+    "build": "pnpm --filter @adda/shared build && pnpm --filter @adda/api build && pnpm --filter @adda/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:load": "pnpm --filter @adda/api test:load"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
